@@ -1,0 +1,28 @@
+# Jingle Spells
+
+An 8-bit Christmas spelling bee for a room full of people. The host runs it from a laptop; the word shows on a TV behind the speller.
+
+## Play
+
+    ./play.sh
+
+Needs Python 3 and a browser, no internet. Set the TV to extend the desktop, click **Open TV window**, drag it to the TV, and click **Full screen**. Send the laptop's sound to the TV.
+
+## Rules
+
+- Each speller picks Medium (100), Hard (200) or Impossible (400). A miss subtracts the same points.
+- The word is read aloud, then 3-2-1, then 30 seconds. The host decides right or wrong, even after the buzzer.
+- After a correct word, the speller can pay 100 points to give any player coal: that player's next word is Impossible.
+- Rounds, seconds, points and sabotage cost are set on the first screen.
+
+Host keys: Space start/pause/next, 1-3 level, Y right, N wrong, A say it again, U undo, M music.
+
+## Files
+
+- `game/words.txt`: the word list, with instructions for adding words
+- `game/audio/`: a recording of each word
+- `game/music.js`: carols and filler tunes, as note lists
+- `game/art.js`: playing pieces and the dot-to-dot pictures
+- `tools/record-words.sh`: records any new or changed words (downloads the voice engine the first time)
+
+Scores and used words live in the browser, not in this repo.

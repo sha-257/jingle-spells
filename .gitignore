@@ -1,0 +1,4 @@
+# Re-created by tools/record-words.sh
+tools/venv/
+tools/voice/
+__pycache__/

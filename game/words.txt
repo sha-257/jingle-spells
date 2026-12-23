@@ -1,0 +1,316 @@
+# Spelling bee word list.
+# One word per line:  word | part of speech | definition | say it like | optional IPA for the recorded voice
+# Section headers ([medium] [hard] [impossible]) set the level. Lines starting with # are ignored.
+# Added a word? It works right away with the browser's voice. For the good voice run tools/record-words.sh
+
+[medium]
+accommodate | verb | to provide lodging or make room for | uh-KOM-uh-dayt
+acquaintance | noun | a person one knows slightly | uh-KWAYN-tunss
+adolescence | noun | the period between childhood and adulthood | ad-uh-LESS-unss
+algorithm | noun | a step-by-step procedure for solving a problem | AL-guh-rith-um
+amateur | noun | a person who does something for pleasure, not pay | AM-uh-chur
+anonymous | adjective | not identified by name | uh-NON-uh-muss
+apparatus | noun | the equipment needed for a particular purpose | ap-uh-RAT-us
+archaeologist | noun | a person who studies the past by excavating remains (also accept archeologist) | ar-kee-OL-uh-jist
+asthma | noun | a condition that causes difficulty in breathing | AZ-muh
+auxiliary | adjective | providing extra help or support | awg-ZIL-yuh-ree | ɔːɡzˈɪljɚɹi
+bankruptcy | noun | the legal state of being unable to pay debts | BANK-rupt-see
+beneficiary | noun | a person who receives money from a will or policy | ben-uh-FISH-ee-air-ee | bˌɛnɪfˈɪʃiˌɛɹi
+bureaucracy | noun | administration marked by many offices and rules | byoo-ROK-ruh-see
+camouflage | noun | coloring or covering that hides something | KAM-uh-flahzh
+catastrophe | noun | a sudden great disaster | kuh-TASS-truh-fee
+changeable | adjective | likely to vary | CHAYN-juh-bul
+charisma | noun | compelling personal charm | kuh-RIZ-muh | kɚɹˈɪzmə
+colleague | noun | a person one works with | KOL-eeg
+commemorate | verb | to honor the memory of | kuh-MEM-uh-rayt
+committee | noun | a group appointed to do a particular job | kuh-MIT-ee
+conscience | noun | an inner sense of right and wrong | KON-shunss
+conscientious | adjective | careful to do one's work well | kon-shee-EN-shuss | kˌɑːnʃiˈɛnʃəs
+controversy | noun | prolonged public disagreement | KON-truh-vur-see
+correspondence | noun | communication by exchanging letters | kor-uh-SPON-dunss
+counterfeit | adjective | made in imitation in order to deceive | KOWN-ter-fit | kˈaʊntɚfˌɪt
+curriculum | noun | the courses offered by a school | kuh-RIK-yuh-lum
+deceive | verb | to cause someone to believe what is not true | dih-SEEV
+definitely | adverb | without any doubt | DEF-uh-nit-lee
+desperate | adjective | having lost nearly all hope | DESS-prit
+deteriorate | verb | to become progressively worse | dih-TEER-ee-uh-rayt
+dilemma | noun | a choice between two unwelcome options | dih-LEM-uh
+disastrous | adjective | causing great damage | dih-ZASS-truss
+discipline | noun | controlled behavior gained through training | DISS-uh-plin
+eccentric | adjective | unconventional and slightly strange | ek-SEN-trik
+ecstasy | noun | overwhelming joy | EK-stuh-see
+embarrass | verb | to cause to feel self-conscious or ashamed | em-BAIR-us
+entrepreneur | noun | a person who starts a business and takes on its risk | on-truh-pruh-NUR
+exaggerate | verb | to describe as larger or greater than is true | ig-ZAJ-uh-rayt
+exhilarate | verb | to make very happy and full of energy | ig-ZIL-uh-rayt | ɛɡzˈɪləɹˌeɪt
+extraordinary | adjective | very unusual or remarkable | ik-STROR-duh-nair-ee
+fascinate | verb | to attract and hold strong interest | FASS-uh-nayt
+fluorescent | adjective | giving off light when exposed to radiation | floo-RESS-unt
+forfeit | verb | to lose as a penalty | FOR-fit
+gauge | noun | an instrument that measures an amount or level | GAYJ
+grievance | noun | a cause for complaint | GREE-vunss
+guarantee | noun | a formal promise that conditions will be met | gair-un-TEE
+harass | verb | to pester or intimidate repeatedly | huh-RASS
+hierarchy | noun | a system in which people are ranked one above another | HY-uh-rar-kee
+hygiene | noun | practices that maintain health through cleanliness | HY-jeen
+hypocrisy | noun | claiming beliefs that one's behavior contradicts | hih-POK-ruh-see
+indict | verb | to formally charge with a crime | in-DYT
+indispensable | adjective | absolutely necessary | in-dih-SPEN-suh-bul
+inoculate | verb | to vaccinate | ih-NOK-yuh-layt
+irresistible | adjective | too attractive to refuse | eer-ih-ZISS-tuh-bul
+itinerary | noun | a planned route or schedule for a journey | eye-TIN-uh-rair-ee
+jeopardize | verb | to put at risk | JEP-er-dyz
+leisure | noun | free time | LEE-zhur
+license | noun | an official permit | LY-sunss
+lieutenant | noun | a military officer ranking below a captain | loo-TEN-unt
+maintenance | noun | the work of keeping something in good condition | MAYN-tuh-nunss
+maneuver | noun | a skillful movement or tactic (also accept manoeuvre) | muh-NOO-ver
+mediocre | adjective | of only average quality | mee-dee-OH-ker
+millennium | noun | a period of one thousand years | muh-LEN-ee-um
+miniature | adjective | much smaller than normal | MIN-ee-uh-chur | mˈɪniətʃɚ
+miscellaneous | adjective | made up of assorted kinds | miss-uh-LAY-nee-us
+mischievous | adjective | playfully causing trouble | MISS-chuh-vuss
+mortgage | noun | a loan used to buy property | MOR-gij
+naive | adjective | lacking experience or judgment | ny-EEV
+necessary | adjective | required | NESS-uh-sair-ee | nˈɛsəsˌɛɹi
+negligence | noun | failure to take proper care | NEG-lih-junss
+nuisance | noun | an annoying person or thing | NOO-sunss
+obsolete | adjective | no longer used, out of date | ob-suh-LEET
+occasionally | adverb | now and then | uh-KAY-zhuh-nuh-lee
+occurrence | noun | an event, something that happens | uh-KUR-unss
+parallel | adjective | side by side and never meeting | PAIR-uh-lel
+parliament | noun | the lawmaking body of some countries | PAR-luh-munt
+perseverance | noun | persistence in spite of difficulty | pur-suh-VEER-unss
+phenomenon | noun | an observable fact or remarkable event | fuh-NOM-uh-non
+plagiarism | noun | passing off another's work as one's own | PLAY-juh-riz-um
+pneumonia | noun | an infection that inflames the lungs | noo-MOHN-yuh
+possession | noun | something owned | puh-ZESH-un
+prejudice | noun | an opinion formed without fair reason | PREJ-uh-diss
+privilege | noun | a special right or advantage | PRIV-uh-lij
+pronunciation | noun | the way a word is spoken | pruh-nun-see-AY-shun
+psychiatrist | noun | a doctor who treats mental illness | sy-KY-uh-trist
+questionnaire | noun | a set of written survey questions | kwess-chuh-NAIR
+receipt | noun | written proof of a purchase | rih-SEET
+recommend | verb | to suggest as good or suitable | rek-uh-MEND
+restaurant | noun | a place that serves meals | RESS-tuh-rahnt
+rhythm | noun | a regular repeated pattern of sound or movement | RITH-um
+ridiculous | adjective | absurd, deserving mockery | rih-DIK-yuh-luss
+schedule | noun | a plan of times for events | SKEJ-ool
+seize | verb | to grab suddenly and forcibly | SEEZ
+separate | verb | to move or keep apart | SEP-uh-rayt | sˈɛpɚɹˌeɪt
+sergeant | noun | a noncommissioned officer | SAR-junt
+silhouette | noun | a dark outline against a lighter background | sil-oo-ET
+souvenir | noun | an item kept as a reminder of a place | soo-vuh-NEER
+supersede | verb | to take the place of | soo-per-SEED | sˌuːpɚsˈiːd
+surveillance | noun | close watch over a person or place | ser-VAY-lunss
+susceptible | adjective | easily influenced or harmed | suh-SEP-tuh-bul
+threshold | noun | the sill of a doorway, or a starting point | THRESH-hohld
+unanimous | adjective | agreed to by everyone | yoo-NAN-uh-muss
+vacuum | noun | a space entirely empty of matter | VAK-yoom
+vengeance | noun | punishment in return for a wrong | VEN-junss
+villain | noun | the evil character in a story | VIL-un
+
+[hard]
+abscess | noun | a swollen pocket of infection | AB-sess
+acquiesce | verb | to accept reluctantly without protest | ak-wee-ESS
+anesthetize | verb | to make unable to feel pain (also accept anaesthetize) | uh-NESS-thuh-tyz
+apocalypse | noun | the complete destruction of the world | uh-POK-uh-lips | əpˈɑːkəlˌɪps
+archipelago | noun | a group or chain of islands | ar-kuh-PEL-uh-goh | ˌɑːɹkəpˈɛləɡˌoʊ
+asphyxiate | verb | to suffocate | ass-FIK-see-ayt
+asterisk | noun | a star-shaped printed symbol | ASS-tuh-risk
+beleaguer | verb | to surround or trouble persistently | bih-LEE-ger
+bouillon | noun | a clear seasoned broth | BOOL-yon | bˈʊljɑːn
+bourgeois | adjective | characteristic of the middle class | boor-ZHWAH | bʊɹʒwˈɑː
+boutonniere | noun | a flower worn in a lapel | boo-tuh-NEER | bˌuːtənˈɪɹ
+braggadocio | noun | empty boasting | brag-uh-DOH-shee-oh | bɹˌæɡədˈoʊʃioʊ
+cacophony | noun | a harsh mixture of sounds | kuh-KOF-uh-nee
+camaraderie | noun | friendly trust among companions | kah-muh-RAH-duh-ree | kˌɑːməɹˈɑːdəɹi
+cantankerous | adjective | bad-tempered and argumentative | kan-TANK-er-us
+cappuccino | noun | espresso topped with foamed milk | kap-uh-CHEE-noh
+chauvinism | noun | exaggerated belief in one's own group | SHOH-vuh-niz-um
+chrysalis | noun | the hard case of a developing butterfly | KRISS-uh-liss
+chrysanthemum | noun | a garden flower that blooms in autumn | krih-SAN-thuh-mum
+circuitous | adjective | roundabout, not direct | ser-KYOO-ih-tuss
+colonnade | noun | a row of evenly spaced columns | kol-uh-NAYD | kˌɑːlənˈeɪd
+commensurate | adjective | corresponding in size or degree | kuh-MEN-ser-it | kəmˈɛnsɚɹət
+connoisseur | noun | an expert judge in matters of taste | kon-uh-SUR | kˌɑːnəsˈɜː
+corroborate | verb | to support with evidence | kuh-ROB-uh-rayt
+daiquiri | noun | a cocktail of rum, lime, and sugar | DAK-uh-ree | dˈækɚɹi
+debauchery | noun | excessive indulgence in pleasure | dih-BAW-chuh-ree
+diaphragm | noun | the muscle beneath the lungs used in breathing | DY-uh-fram
+dichotomy | noun | a division into two opposed parts | dy-KOT-uh-mee
+diphthong | noun | two vowel sounds joined in one syllable | DIF-thong | dˈɪfθɔŋ
+ebullient | adjective | overflowing with enthusiasm | ih-BUL-yunt
+effervescent | adjective | bubbly | ef-er-VESS-unt
+eloquence | noun | fluent and persuasive speech | EL-uh-kwunss
+ennui | noun | weary boredom | on-WEE | ɑːnwˈiː
+entourage | noun | a group attending an important person | on-too-RAHZH | ˌɑːntʊɹˈɑːʒ
+epitome | noun | a perfect example | ih-PIT-uh-mee
+euthanasia | noun | ending a life painlessly to relieve suffering | yoo-thuh-NAY-zhuh
+exacerbate | verb | to make worse | ig-ZASS-er-bayt
+facetious | adjective | joking at an inappropriate time | fuh-SEE-shuss
+flamboyant | adjective | showy and colorful | flam-BOY-unt | flæmbˈɔɪənt
+fuchsia | noun | a vivid purplish red, or the flower | FYOO-shuh
+gubernatorial | adjective | relating to a state governor | goo-ber-nuh-TOR-ee-ul | ɡˌuːbɚnətˈɔːɹiəl
+hemorrhage | noun | heavy bleeding (also accept haemorrhage) | HEM-er-ij
+hors d'oeuvre | noun | a small appetizer served before a meal | or-DURV | ɔːɹ dˈɜːv
+hypochondriac | noun | a person overly worried about their health | hy-puh-KON-dree-ak | hˌaɪpəkˈɑːndɹiˌæk
+idiosyncrasy | noun | a quirk peculiar to one person | id-ee-oh-SINK-ruh-see | ˌɪdioʊsˈɪŋkɹəsi
+impresario | noun | a person who organizes theatrical shows | im-pruh-SAR-ee-oh
+inchoate | adjective | just begun and not fully formed | in-KOH-it | ɪnkˈoʊət
+incorrigible | adjective | beyond correction or reform | in-KOR-ih-juh-bul
+infinitesimal | adjective | extremely small | in-fin-ih-TESS-uh-mul | ˌɪnfɪnɪtˈɛsɪməl
+innocuous | adjective | harmless | ih-NOK-yoo-us | ɪnˈɑːkjuːəs
+iridescent | adjective | showing shifting rainbow colors | eer-ih-DESS-unt
+isthmus | noun | a narrow strip of land joining two larger ones | ISS-muss | ˈɪsməs
+kaleidoscope | noun | a tube with mirrors that makes changing patterns | kuh-LY-duh-skohp
+kowtow | verb | to act in a servile way | KOW-tow | kˈaʊtˌaʊ
+labyrinth | noun | a complicated maze | LAB-uh-rinth
+lackadaisical | adjective | lacking energy or enthusiasm | lak-uh-DAY-zih-kul
+laryngitis | noun | inflammation that causes loss of voice | lair-in-JY-tiss
+larynx | noun | the organ in the throat holding the vocal cords | LAIR-inks
+liaison | noun | a person who links two groups | lee-AY-zon
+liquefy | verb | to turn into a fluid (also accept liquify) | LIK-wuh-fy
+machiavellian | adjective | cunning and unscrupulous, especially in politics | mak-ee-uh-VEL-ee-un | mˌækiəvˈɛliən
+malfeasance | noun | wrongdoing by a public official | mal-FEE-zunss
+mayonnaise | noun | a dressing of egg yolks, oil, and vinegar | MAY-uh-nayz
+mellifluous | adjective | sweet and smooth in sound | muh-LIF-loo-us | məlˈɪfluːəs
+memorabilia | noun | objects kept because of their associations | mem-er-uh-BIL-ee-uh
+minuscule | adjective | extremely tiny | MIN-uh-skyool
+mnemonic | noun | a device that helps one remember | nih-MON-ik | nɪmˈɑːnɪk
+narcissistic | adjective | excessively self-absorbed | nar-suh-SISS-tik
+nauseous | adjective | feeling about to vomit | NAW-shuss | nˈɔːʃəs
+obsequious | adjective | excessively eager to please | ub-SEE-kwee-us
+omniscient | adjective | knowing everything | om-NISH-unt
+onomatopoeia | noun | a word that imitates the sound it names | on-uh-mah-tuh-PEE-uh | ˌɑːnəmˌɑːtəpˈiːə
+ophthalmologist | noun | a doctor who specializes in eyes | of-thul-MOL-uh-jist
+oscillate | verb | to swing back and forth | OSS-uh-layt
+pachyderm | noun | an elephant or other thick-skinned mammal | PAK-ih-durm
+paraphernalia | noun | assorted equipment or belongings | pair-uh-fer-NAYL-yuh | pˌæɹəfɚnˈeɪljə
+penicillin | noun | an antibiotic first obtained from mold | pen-uh-SIL-in
+perspicacious | adjective | having keen insight | pur-spih-KAY-shuss | pˌɜːspɪkˈeɪʃəs
+pharaoh | noun | a ruler of ancient Egypt | FAIR-oh
+playwright | noun | a person who writes dramas | PLAY-ryt
+pneumatic | adjective | operated by compressed air | noo-MAT-ik
+poinsettia | noun | a red-leaved plant popular at Christmas | poyn-SET-ee-uh | pɔɪnsˈɛɾiə
+prerogative | noun | an exclusive right or privilege | prih-ROG-uh-tiv
+prestidigitation | noun | sleight of hand | press-tih-dij-ih-TAY-shun | pɹˌɛstɪdˌɪdʒɪtˈeɪʃən
+prosciutto | noun | thinly sliced Italian dry-cured ham | proh-SHOO-toh | pɹoʊʃˈuːɾoʊ
+psoriasis | noun | a skin disease causing scaly red patches | suh-RY-uh-siss | sɚɹˈaɪəsɪs
+pterodactyl | noun | an extinct flying reptile | tair-uh-DAK-til | tˌɛɹədˈæktɪl
+querulous | adjective | complaining in a whining way | KWAIR-uh-luss | kwˈɛɹələs
+quintessential | adjective | representing the perfect example | kwin-tuh-SEN-shul
+rapport | noun | a close, harmonious relationship | ra-POR
+reconnaissance | noun | a survey to gain military information | rih-KON-uh-sunss
+renaissance | noun | a revival of art and learning | REN-uh-sahnss
+rendezvous | noun | a meeting at an agreed time and place | RON-day-voo | ɹˈɑːndeɪvˌuː
+repertoire | noun | the stock of pieces a performer can present | REP-er-twar
+rheumatism | noun | painful inflammation of joints and muscles | ROO-muh-tiz-um
+sacrilegious | adjective | showing disrespect for something holy | sak-ruh-LIJ-us
+schizophrenia | noun | a disorder that distorts a person's sense of reality | skit-suh-FREE-nee-uh | skˌɪtsəfɹˈiːniə
+sovereignty | noun | supreme power or authority | SOV-rin-tee
+subpoena | noun | a legal order to appear in court | suh-PEE-nuh | səpˈiːnə
+surreptitious | adjective | done secretly | sur-up-TISH-us
+sycophant | noun | a person who flatters to gain favor | SIK-uh-funt | sˈɪkəfənt
+tyrannical | adjective | using power cruelly | tih-RAN-ih-kul
+ubiquitous | adjective | seeming to be everywhere | yoo-BIK-wih-tuss
+ukulele | noun | a small four-stringed Hawaiian guitar (also accept ukelele) | yoo-kuh-LAY-lee
+vicissitude | noun | a change of fortune | vih-SISS-ih-tood | vɪsˈɪsɪtˌuːd
+vinaigrette | noun | a salad dressing of oil and vinegar | vin-ih-GRET | vˌɪnɪɡɹˈɛt
+zucchini | noun | a green summer squash | zoo-KEE-nee | zuːkˈiːni
+
+[impossible]
+abseil | verb | to descend a cliff on a rope | AB-sayl | ˈæbsˌeɪl
+acciaccatura | noun | a very quick grace note in music | uh-chah-kuh-TOOR-uh | ətʃˌɑːkətˈʊɹə
+affenpinscher | noun | a toy dog with a monkeylike face | AF-un-pin-cher | ˈæfənpˌɪntʃɚ
+appoggiatura | noun | an ornamental note that delays the main one | uh-poj-uh-TOOR-uh | əpˌɑːdʒətˈʊɹə
+arrhythmia | noun | an irregular heartbeat | ay-RITH-mee-uh | eɪɹˈɪðmiə
+autochthonous | adjective | native to the place where it is found | aw-TOK-thuh-nuss | ɔːtˈɑːkθənəs
+baccalaureate | noun | a bachelor's degree | bak-uh-LOR-ee-it | bˌækəlˈɔːɹiət
+borborygmus | noun | the rumbling of the stomach | bor-buh-RIG-muss | bˌɔːɹbəɹˈɪɡməs
+bougainvillea | noun | a tropical vine with vivid papery bracts | boo-gun-VIL-yuh | bˌuːɡənvˈɪljə
+bourgeoisie | noun | the middle class as a whole | boor-zhwah-ZEE
+brachycephalic | adjective | having a short, broad head | brak-ee-suh-FAL-ik | bɹˌækisəfˈælɪk
+bruxism | noun | habitual grinding of the teeth | BRUK-siz-um
+callipygian | adjective | having shapely buttocks | kal-uh-PIJ-ee-un | kˌæləpˈɪdʒiən
+catachresis | noun | the incorrect use of a word | kat-uh-KREE-siss | kˌæɾəkɹˈiːsɪs
+charcuterie | noun | cured meats, or a shop that sells them | shar-KOO-tuh-ree | ʃɑːɹkˈuːɾəɹi
+chiaroscuro | noun | strong contrast of light and shade in art | kee-ar-uh-SKYOOR-oh | kiˌɑːɹəskjˈʊɹoʊ
+chthonic | adjective | relating to the underworld | THON-ik | θˈɑːnɪk
+cnidarian | noun | a jellyfish, coral, or related sea animal | ny-DAIR-ee-un | naɪdˈɛɹiən
+consanguineous | adjective | descended from the same ancestor | kon-sang-GWIN-ee-us | kˌɑːnsæŋɡwˈɪniəs
+crepuscular | adjective | active at twilight | krih-PUS-kyuh-ler | kɹɪpˈʌskjʊlɚ
+croquembouche | noun | a tower of cream puffs bound with caramel | kroh-kum-BOOSH | kɹˌoʊkəmbˈuːʃ
+cymotrichous | adjective | having wavy hair | sy-MOT-rih-kuss | saɪmˈɑːtɹɪkəs
+dachshund | noun | a long-bodied, short-legged dog | DAHKS-hunt | dˈɑːkshʊnt
+daguerreotype | noun | an early photograph on a silvered plate | duh-GAIR-uh-typ | dəɡˈɛɹətˌaɪp
+deliquesce | verb | to melt away or become liquid | del-ih-KWESS | dˌɛlɪkwˈɛs
+desiccate | verb | to dry out completely | DESS-ih-kayt
+eczema | noun | a condition causing itchy, inflamed skin | EK-suh-muh | ˈɛksəmə
+eleemosynary | adjective | relating to charity | el-uh-MOSS-uh-nair-ee | ˌɛləmˈɑːsənˌɛɹi
+erysipelas | noun | an acute bacterial skin infection | air-uh-SIP-uh-luss | ˌɛɹəsˈɪpələs
+eudaemonic | adjective | producing happiness (also accept eudemonic) | yoo-dih-MON-ik | jˌuːdɪmˈɑːnɪk
+farrago | noun | a confused mixture | fuh-RAH-goh | fɚɹˈɑːɡoʊ
+feuilleton | noun | the arts section of a European newspaper | foy-uh-TOHN | fˌɔɪətˈoʊn
+flibbertigibbet | noun | a silly, chattering person | FLIB-er-tee-jib-it | flˈɪbɚɾidʒˌɪbɪt
+gemutlichkeit | noun | warm friendliness and good cheer (also accept gemuetlichkeit) | guh-MOOT-lik-kyt | ɡəmˈuːtlɪkkˌaɪt
+gesellschaft | noun | a society based on impersonal, formal ties | guh-ZEL-shahft | ɡəzˈɛlʃˌɑːft
+gnathic | adjective | relating to the jaw | NATH-ik
+guerdon | noun | a reward | GUR-dun
+haruspex | noun | an ancient Roman who read omens in entrails | huh-RUSS-peks | hɚɹˈʌspɛks
+hemidemisemiquaver | noun | a sixty-fourth note | hem-ee-dem-ee-SEM-ee-kway-ver | hˌɛmidˌɛmisˈɛmikwˌeɪvɚ
+houppelande | noun | a full-skirted medieval gown with wide sleeves | HOOP-lahnd | hˈuːplɑːnd
+ichthyology | noun | the study of fish | ik-thee-OL-uh-jee
+insouciant | adjective | cheerfully unconcerned | in-SOO-see-unt | ɪnsˈuːsiənt
+internecine | adjective | destructive to both sides | in-ter-NESS-een
+jalousie | noun | a window blind with adjustable slats | JAL-uh-see | dʒˈæləsi
+kakistocracy | noun | government by the worst people | kak-ih-STOK-ruh-see
+koinonia | noun | spiritual fellowship | koy-noh-NEE-uh | kˌɔɪnoʊnˈiːə
+legerdemain | noun | trickery or sleight of hand | lej-er-duh-MAYN | lˌɛdʒɚdəmˈeɪn
+leitmotif | noun | a recurring musical theme | LYT-moh-teef | lˈaɪtmoʊtˌiːf
+logorrhea | noun | excessive talkativeness | log-uh-REE-uh | lˌɑːɡəɹˈiːə
+mise en scene | noun | the staging and setting of a play or film | meez on SEN | mˌiːz ɑːn sˈɛn
+myrmidon | noun | a follower who obeys without question | MUR-muh-don | mˈɜːmɪdˌɑːn
+nudibranch | noun | a colorful shell-less sea slug | NOO-duh-brank | nˈuːdɪbɹˌæŋk
+numismatist | noun | a coin collector | noo-MIZ-muh-tist | nuːmˈɪzmətɪst
+nunatak | noun | a mountain peak surrounded by glacial ice | NUN-uh-tak
+obbligato | noun | an accompanying part that must not be left out (also accept obligato) | ob-luh-GAH-toh
+onychophagy | noun | the habit of biting one's nails | on-ih-KOF-uh-jee | ˌɑːnɪkˈɑːfədʒi
+oubliette | noun | a dungeon opening only at the top | oo-blee-ET | ˌuːbliˈɛt
+palimpsest | noun | a manuscript written over erased text | PAL-imp-sest | pˈælɪmpsˌɛst
+parallelepiped | noun | a solid whose faces are all parallelograms | pair-uh-lel-uh-PY-pid | pˌæɹəlˌɛləpˈaɪpɪd
+paroxysm | noun | a sudden violent outburst | PAIR-uk-siz-um
+phlebotomist | noun | a person who draws blood | flih-BOT-uh-mist | flɪbˈɑːɾəmɪst
+phthisis | noun | an old term for wasting tuberculosis | THY-siss | θˈaɪsɪs
+pococurante | adjective | indifferent, nonchalant | poh-koh-kyoo-RAN-tee | pˌoʊkoʊkjʊɹˈænti
+psammophile | noun | an organism that thrives in sand | SAM-uh-fyl
+pseudonymous | adjective | writing under a false name | soo-DON-uh-muss | suːdˈɑːnɪməs
+psittacosis | noun | a disease humans catch from parrots | sit-uh-KOH-siss
+ptarmigan | noun | a grouse that turns white in winter | TAR-mih-gun
+pulchritudinous | adjective | physically beautiful | pul-krih-TOO-duh-nuss | pˌʌlkɹɪtˈuːdənəs
+rhododendron | noun | a shrub with large flower clusters | roh-duh-DEN-drun
+rijsttafel | noun | an Indonesian-Dutch meal of rice and many side dishes | RY-stah-ful | ɹˈaɪstˌɑːfəl
+sangfroid | noun | coolness under pressure | sahn-FRWAH | sɑːnfɹwˈɑː
+sarsaparilla | noun | a soft drink flavored with a tropical root | sas-puh-RIL-uh | sˌæspəɹˈɪlə
+schadenfreude | noun | pleasure at another's misfortune | SHAH-dun-froy-duh | ʃˈɑːdənfɹˌɔɪdə
+scherenschnitte | noun | the art of cutting paper into designs | SHAIR-un-shnit-uh | ʃˈɛɹənʃnˌɪtə
+schwarmerei | noun | excessive sentimental enthusiasm | shvair-muh-RY | ʃvˌɛɹməɹˈaɪ
+sesquipedalian | adjective | given to using long words | sess-kwih-puh-DAY-lee-un | sˌɛskwɪpədˈeɪliən
+smaragdine | adjective | emerald green | smuh-RAG-din | smɚɹˈæɡdɪn
+sphygmomanometer | noun | a device for measuring blood pressure | sfig-moh-muh-NOM-uh-ter | sfˌɪɡmoʊmənˈɑːmɪɾɚ
+staphylococci | noun | spherical bacteria that grow in clusters | staf-uh-loh-KOK-sy | stˌæfəloʊkˈɑːksaɪ
+stichomythia | noun | stage dialogue in rapid alternating lines | stik-uh-MITH-ee-uh | stˌɪkəmˈɪθiə
+stromuhr | noun | an instrument that measures blood flow | STROH-moor | stɹˈoʊmˌʊɹ
+succedaneum | noun | a substitute, especially for a drug | suk-sih-DAY-nee-um | sˌʌksɪdˈeɪniəm
+syzygy | noun | the alignment of three celestial bodies | SIZ-ih-jee
+tchotchke | noun | a small decorative trinket | CHOCH-kuh | tʃˈɑːtʃkə
+terpsichorean | adjective | relating to dancing | turp-sih-kuh-REE-un | tˌɜːpsɪkəɹˈiːən
+trompe l'oeil | noun | painting that creates an illusion of reality | tromp LOY | tɹˌɔmp lˈɔɪ
+uxorious | adjective | excessively devoted to one's wife | uk-SOR-ee-us
+vichyssoise | noun | a cold soup of leeks and potatoes | vish-ee-SWAHZ | vˌɪʃiswˈɑːz
+vivisepulture | noun | the act of burying someone alive | viv-ih-SEP-ul-chur | vˌɪvɪsˈɛpəltʃɚ
+weimaraner | noun | a large gray hunting dog | VY-muh-rah-ner | vˈaɪməɹˌɑːnɚ
+weltschmerz | noun | weariness at the state of the world | VELT-shmairts | vˈɛltʃmˌɛɹts
+xerophyte | noun | a plant adapted to very dry conditions | ZEER-uh-fyt
+zeitgeist | noun | the spirit of a particular era | TSYT-gyst | tsˈaɪtɡˌaɪst
+zwieback | noun | twice-baked crisp toast | ZWY-bak | zwˈaɪbæk
