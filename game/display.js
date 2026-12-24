@@ -1,13 +1,13 @@
 const $ = id => document.getElementById(id);
 const stage = $("stage"), strip = $("strip"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let S = null;
+let S = null, plopped = null;
 
 // ---------- screens ----------
 const card = p => `<div class="card">${token(p)}<b>${esc(p.name)}</b></div>`;
 const list = () => `<ol class="board">${ranked(S).map(p =>
   `<li class="${p.rank === 1 ? "top" : ""}"><i>${p.rank}</i>${token(p)}<b>${esc(p.name)}</b><span>${pts(p.score)}</span></li>`).join("")}</ol>`;
 const standings = () => `<div class="standings ${S.players.length > 8 ? "many" : ""}"><canvas id="track" class="px" width="200" height="142"></canvas>${list()}</div>`;
-const who = () => `<p class="who">${esc(current(S).name)}: ${LEVELS[S.level].name} for ${pts(S.points[S.level])}</p>`;
+const who = () => `<p class="who">${S.level === DIRTY ? turd() + " " : ""}${esc(current(S).name)}: ${LEVELS[S.level].name} for ${pts(S.points[S.level])}</p>`;
 const wordBig = () => `<div class="big" id="big"><span>${esc(S.word.w)}</span></div>`;
 const name = id => esc(byId(S, id).name);
 
@@ -18,9 +18,9 @@ const views = {
   ready() {
     const p = current(S), by = S.sab[p.id];
     return `${card(p)}${by ? `<p class="sub loud">${coal()} Coal from ${name(by)}!<br>No choice: it has to be</p>` : `<p class="sub">Pick your level</p>`}
-    <div class="picks">${LEVELS.map((l, i) => by && i < 2 ? "" : `<div class="lv${i}"><b>${l.name}</b><span>${pts(S.points[i])}</span></div>`).join("")}</div>`;
+    <div class="picks">${LEVELS.map((l, i) => by && i !== TOP ? "" : `<div class="lv${i}">${i === DIRTY ? turd() : ""}<b>${l.name}</b><span>${pts(S.points[i])}</span></div>`).join("")}</div>`;
   },
-  preview: () => `${card(current(S))}<p class="tag">${LEVELS[S.level].name} for ${pts(S.points[S.level])}</p>
+  preview: () => `${card(current(S))}<p class="tag">${S.level === DIRTY ? turd() + " " : ""}${LEVELS[S.level].name} for ${pts(S.points[S.level])}</p>
     <p class="sub loud">${!S.bump ? "Eyes on the sofa. No peeking!" : `${coal()} Coal from ${name(S.bump.by)}!<br>No peeking!`}</p>`,
   announce: () => `${who()}${wordBig()}<p class="num solo">${S.count ?? "&nbsp;"}</p>`,
   clocked: () => `${who()}${wordBig()}<div class="race"><p class="num" id="num"></p><canvas id="pic" class="px" width="122" height="94"></canvas></div>`,
@@ -90,7 +90,7 @@ const RING = (() => { const r = []; for (let i = 6; i > 0; i--) r.push([i, 6]); 
 const TILE = [["#e40000", "#880000"], ["#00a800", "#005800"], ["#3cbcfc", "#0058a8"], ["#fcb800", "#a86000"]];
 const spots = {}; // where each piece is standing, so it can hop to its new square
 function goal(p) {
-  const top = Math.max(...S.players.map(q => q.score), 0), unit = Math.max(S.points[0], Math.ceil(top / 23));
+  const top = Math.max(...S.players.map(q => q.score), 0), unit = Math.max(S.points[1], Math.ceil(top / 23));
   return p.score < 0 ? -1 : Math.min(23, Math.floor(p.score / unit));
 }
 function drawBoard() {
@@ -159,6 +159,8 @@ function render() {
   strip.innerHTML = wordy || S.phase === "ready" ? S.players.map((p, i) => `<div class="${i === S.turn ? "now" : ""}">${token(p)}<b>${esc(p.name)}</b><span>${pts(p.score)}</span></div>`).join("") : "";
   if (S.phase === "setup" || (S.phase === "break" && S.round === 1)) for (const k in spots) delete spots[k];
   fit(); drawBoard(); tick();
+  if (S.plop && S.plop !== plopped && Date.now() - S.plop < 3000) turds();
+  plopped = S.plop;
 }
 function tick() {
   if (!S) return;

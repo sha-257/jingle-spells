@@ -15,6 +15,7 @@ const TOKENS = [
   ["Ornament", ".....YY.....|....YYYY....|....PPPP....|..PPPPPPPP..|.PPWPPPPPPP.|.PWPPPPPPPP.|.YYYYYYYYYY.|.WYWYWYWYWY.|.YYYYYYYYYY.|.PPPPPPPPPP.|..PPPPPPPP..|....PPPP...."],
 ];
 const COAL = "............|............|.....KK.....|...KKDDKK...|..KDDDDDDK..|..DDKDDDDDK.|.KDDDDDKDDD.|.DDDDDDDDDDK|.DDKDDDDKDDD|DDDDDDDDDDDD|DDDDDKDDDDDD|.DDDDDDDDDD.";
+const TURD = ".....B......|.....BB.....|....BTBB....|...BTBBBB...|...BBBBBB...|..BTBBBBBB..|..BWWBBWWB..|.BBWNBBWNBB.|.BBBBBBBBBB.|BTBNWWWWNBBB|BBBBNNNNBBBB|.BBBBBBBBBB.";
 function paint(art) {
   const rows = art.split("|"), c = document.createElement("canvas");
   c.width = rows[0].length; c.height = rows.length;
@@ -24,8 +25,20 @@ function paint(art) {
 }
 const SPRITES = TOKENS.map(t => paint(t[1])), COAL_SPRITE = paint(COAL);
 const URLS = SPRITES.map(c => c.toDataURL()), COAL_URL = COAL_SPRITE.toDataURL();
+const TURD_URL = paint(TURD).toDataURL();
 const token = p => `<img class="px" src="${URLS[p.token ?? 0]}" alt="${TOKENS[p.token ?? 0][0]}">`;
 const coal = () => `<img class="px" src="${COAL_URL}" alt="Coal">`;
+const turd = () => `<img class="px turd" src="${TURD_URL}" alt="Poop emoji">`;
+function turds() { // a shower of them, when someone picks a Dirty word
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelector(".shower")?.remove();
+  const box = document.createElement("div");
+  box.className = "shower"; box.setAttribute("aria-hidden", "true");
+  box.innerHTML = Array.from({ length: 44 }, (_, i) =>
+    `<img class="px" src="${TURD_URL}" alt="" style="left:${(i * 37 + Math.random() * 12) % 97}%;width:${[5, 7, 10][i % 3]}vh;animation-delay:${(Math.random() * 1.7).toFixed(2)}s;animation-duration:${(1.5 + Math.random()).toFixed(2)}s">`).join("");
+  document.body.append(box);
+  setTimeout(() => box.remove(), 4400);
+}
 
 // Dot-to-dot pictures on a 60 x 46 grid. The pencil draws one while the clock runs.
 const PICTURES = [

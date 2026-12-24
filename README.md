@@ -14,16 +14,16 @@ Needs Python 3 and a browser, no internet. Set the TV to extend the desktop, cli
 
 ## Rules
 
-- Each speller picks Medium (100), Hard (200) or Impossible (400). A miss subtracts the same points.
+- Each speller picks Easy (50), Medium (100), Hard (200), Impossible (400) or Dirty (1, swear words and potty humor). A miss subtracts the same points.
 - The word is read aloud, then 3-2-1, then 30 seconds. The host decides right or wrong, even after the buzzer.
 - After a correct word, the speller can pay 100 points to give any player coal: that player's next word is Impossible.
 - Rounds, seconds, points and sabotage cost are set on the first screen.
 
-Host keys: Space start/pause/next, 1-3 level, Y right, N wrong, A say it again, U undo, M music.
+Host keys: Space start/pause/next, 1-5 level, Y right, N wrong, A say it again, U undo, M music.
 
 ## Files
 
-- `game/words.txt`: the word list, with instructions for adding words
+- `game/words.txt`: the word list, with instructions for adding words. French-looking spellings and ie/ei traps are left out on purpose
 - `game/audio/`: a recording of each word
 - `game/music.js`: carols and filler tunes, as note lists
 - `game/art.js`: playing pieces and the dot-to-dot pictures

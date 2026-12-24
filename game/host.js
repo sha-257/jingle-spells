@@ -1,11 +1,11 @@
 const $ = id => document.getElementById(id);
 const DEFAULTS = {
-  phase: "setup", players: [], rounds: 5, seconds: 30, points: [100, 200, 400], cost: 100, voice: true, music: true, vol: 60,
+  phase: "setup", players: [], rounds: 5, seconds: 30, points: [50, 100, 200, 400, 1], cost: 100, voice: true, music: true, vol: 60,
   round: 1, turn: 0, sab: {}, nextId: 1,
 };
 let S = { ...DEFAULTS, ...(loadState() || {}) };
 let WORDS = null, note = "", armed = null, armTimer, run = 0, lastSec = null;
-let past = JSON.parse(localStorage.getItem("bee.past") || "[]");
+let past = JSON.parse(localStorage.getItem("bee.past") || "[]").map(upgrade);
 let used = JSON.parse(localStorage.getItem("bee.used") || "{}");
 
 // Every player gets a different playing piece.
@@ -29,7 +29,7 @@ function clearPast() { past = []; localStorage.setItem("bee.past", "[]"); }
 // ---------- words ----------
 async function loadWords() {
   const text = await (await fetch("words.txt", { cache: "no-store" })).text();
-  const out = { medium: [], hard: [], impossible: [] };
+  const out = Object.fromEntries(LEVELS.map(l => [l.id, []]));
   let sec = null;
   for (const raw of text.split("\n")) {
     const line = raw.trim(), head = line.match(/^\[(\w+)\]$/);
@@ -66,7 +66,31 @@ function tone(freq, dur = 0.16, type = "square", vol = 0.16, delay = 0) {
   o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
 }
 const buzzer = () => { tone(150, 0.9, "sawtooth", 0.22); tone(157, 0.9, "sawtooth", 0.22); };
-const cheer = () => [523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, i === 5 ? 0.45 : 0.1, "square", 0.14, i * 0.1));
+const FANFARE = 2.7; // seconds
+function cheer() { // "level complete": a harmonized brass call, a climb, then a big held chord with sparkle
+  Sound.init(); Sound.ctx.resume();
+  const ctx = Sound.ctx, t0 = ctx.currentTime + 0.03, out = ctx.createGain();
+  out.gain.value = 0.85; out.connect(ctx.destination);
+  const play = (wave, m, at, dur, vol, decay) => Sound.voice(ctx, out, wave, hz(m), t0 + at, dur, vol, decay);
+  // time, length, melody, harmony, bass
+  [[0, .12, 67, 64, 48], [.13, .12, 67, 64, 48], [.26, .12, 67, 64, 48], [.39, .32, 72, 67, 48], [.73, .22, 68, 63, 44], [.96, .22, 70, 65, 46],
+   [1.19, .11, 72, 67, 48], [1.31, .11, 70, 65, 46], [1.43, 1.2, 72, 67, 48]].forEach(([at, d, a, b, c], i) => {
+    play(0.25, a + 12, at, d, 0.17, i === 8 ? 0.6 : 0.3); play(0.5, b + 12, at, d, 0.1, i === 8 ? 0.6 : 0.3); play("triangle", c, at, d, 0.3, 0.1);
+    Sound.hit(ctx, out, t0 + at, 0.09, 0.14, "bandpass", 1800);
+  });
+  [84, 88, 91, 96, 91, 96, 100, 103].forEach((m, i) => play(0.125, m, 1.5 + i * 0.09, 0.09, 0.08, 0.4));
+  Sound.hit(ctx, out, t0 + 1.43, 0.5, 0.16, "highpass", 5000);
+}
+function raspberry() { // for the Dirty words
+  Sound.init(); Sound.ctx.resume();
+  const ctx = Sound.ctx, t = ctx.currentTime + 0.02, o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+  o.type = "sawtooth"; f.type = "lowpass"; f.frequency.value = 700;
+  for (let i = 0; i <= 30; i++) { // a stepped, wobbling slide down
+    o.frequency.setValueAtTime(125 - i * 2.1 + (i % 2 ? 14 : -10) + Math.random() * 14, t + i * 0.025);
+    g.gain.setValueAtTime(i === 30 ? 0 : (i % 3 ? 0.4 : 0.18) * (1 - i / 45), t + i * 0.025);
+  }
+  o.connect(f).connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.8);
+}
 const womp = () => [330, 311, 294, 277, 262, 131].forEach((f, i) => tone(f, i === 5 ? 0.5 : 0.12, "square", 0.14, i * 0.12));
 // Carols between turns; a quiet filler tune while someone is spelling (or the host is reading the word aloud).
 let was;
@@ -102,7 +126,7 @@ function speak(key, text) {
 }
 async function sayWord() {
   Sound.setLevel(S.vol / 100, true);
-  await speak(slug(S.word.w), S.word.w);
+  await speak(slug(S.word.w), "The word is " + S.word.w);
   Sound.setLevel(S.vol / 100, false);
 }
 
@@ -125,7 +149,7 @@ function endRound() {
   if (S.round < S.rounds) Object.assign(S, { round: S.round + 1, turn: 0, phase: "break" });
   else S.phase = "final";
   refundStranded();
-  if (S.phase === "final") { cheer(); quietUntil = Date.now() + 900; }
+  if (S.phase === "final") { cheer(); quietUntil = Date.now() + FANFARE * 1000; }
   set({});
 }
 function advance() {
@@ -191,15 +215,17 @@ const act = {
   // rounds
   startRound() { tone(660, 0.15); set({ phase: "ready", turn: 0 }); },
   endRound() { snapshot(); run++; hush(); endRound(); },
-  endGame() { snapshot(); run++; hush(); Object.assign(S, clearWord, { phase: "final" }); refundStranded(); cheer(); quietUntil = Date.now() + 900; set({}); },
+  endGame() { snapshot(); run++; hush(); Object.assign(S, clearWord, { phase: "final" }); refundStranded(); cheer(); quietUntil = Date.now() + FANFARE * 1000; set({}); },
   addRound() { snapshot(); set({ rounds: S.round + 1, round: S.round + 1, turn: 0, phase: "break" }); },
   newGame() { clearPast(); set({ ...clearWord, phase: "setup", sab: {} }); },
   // turn
   pick(n) {
     const p = current(S), by = S.sab[p.id];
-    const level = by ? 2 : +n, bump = by ? { by } : null; // coal always means Impossible
+    const level = by ? TOP : +n, bump = by ? { by } : null;
     delete S.sab[p.id];
-    set({ level, bump, word: draw(level), phase: "preview", left: null });
+    if (level === DIRTY) { raspberry(); quietUntil = Date.now() + 900; }
+    set({ level, bump, word: draw(level), phase: "preview", left: null, plop: level === DIRTY ? Date.now() : null });
+    if (level === DIRTY) turds();
   },
   skipTurn() { snapshot(); advance(); },
   swap() { run++; hush(); set({ word: draw(S.level), phase: "preview", left: null, count: null }); },
@@ -221,14 +247,14 @@ const act = {
   undo() { if (!past.length) return; run++; hush(); S = past.pop(); localStorage.setItem("bee.past", JSON.stringify(past)); set({}); },
   voice() { set({ voice: !S.voice }); },
   music() { set({ music: !S.music }); },
-  openTV() { window.open("display.html", "beeTV", "popup,width=1100,height=650"); },
+  openTV() { window.open("display.html?v=2", "beeTV", "popup,width=1100,height=650"); },
 };
 function judge(right) {
   snapshot(); hush();
   const p = current(S), delta = S.points[S.level] * (right ? 1 : -1), left = msLeft(S);
   p.score += delta; p[right ? "right" : "wrong"]++;
   right ? cheer() : womp();
-  quietUntil = Date.now() + 1300;
+  quietUntil = Date.now() + (right ? FANFARE * 1000 : 1300);
   set({ phase: "result", left, result: { right, delta } });
 }
 
@@ -247,7 +273,7 @@ const btn = (a, label, o = {}) =>
 function wordCard() {
   const w = S.word;
   return `<section class="word lv${S.level}">
-    <p class="meta">${LEVELS[S.level].name}, ${pts(S.points[S.level])} points</p>
+    <p class="meta">${S.level === DIRTY ? turd() + " " : ""}${LEVELS[S.level].name}, ${plural(S.points[S.level])}</p>
     <h1>${esc(w.w)}</h1>
     <p class="say">${esc(w.say)}</p>
     <p class="def"><i>${esc(w.pos)}</i> ${esc(w.def)}</p></section>`;
@@ -269,7 +295,7 @@ const views = {
     <h2>Rules</h2>
     <div class="fields">
       ${field("Rounds", "rounds", S.rounds, 1, 30)}${field("Seconds per word", "seconds", S.seconds, 10, 180)}
-      ${LEVELS.map((l, i) => field(l.name + " points", "points." + i, S.points[i], 10, 10000)).join("")}
+      ${LEVELS.map((l, i) => field(l.name + " points", "points." + i, S.points[i], 1, 10000)).join("")}
       ${field("Sabotage cost", "cost", S.cost, 0, 10000)}
     </div>
     <div class="row">${btn("startGame", "Start the game", { cls: "main big", off: S.players.length < 2 || !WORDS })}</div>
@@ -281,12 +307,12 @@ const views = {
   ready() {
     const p = current(S), by = S.sab[p.id];
     if (by) return `<h2>${esc(p.name)} is up</h2>
-    <p class="lead">${coal()} ${esc(byId(S, by).name)} gave ${esc(p.name)} coal. No choice this time: it's an Impossible word for ${pts(S.points[2])} points.</p>
-    <div class="row">${btn("pick", "Get the Impossible word", { arg: 2, cls: "main big", key: "Space" })}</div>
+    <p class="lead">${coal()} ${esc(byId(S, by).name)} gave ${esc(p.name)} coal. No choice this time: it's an Impossible word for ${plural(S.points[TOP])}.</p>
+    <div class="row">${btn("pick", "Get the Impossible word", { arg: TOP, cls: "main big", key: "Space" })}</div>
     ${btn("skipTurn", "Skip this turn", { cls: "quiet", arm: true })}`;
     return `<h2>${esc(p.name)} is up</h2>
     <p class="lead">Which level does ${esc(p.name)} want?</p>
-    <div class="levels">${LEVELS.map((l, i) => `<button data-act="pick" data-arg="${i}" class="lv${i}"><b>${l.name}</b><span>${pts(S.points[i])} points</span><kbd>${i + 1}</kbd></button>`).join("")}</div>
+    <div class="levels">${LEVELS.map((l, i) => `<button data-act="pick" data-arg="${i}" class="lv${i}">${i === DIRTY ? turd() : ""}<b>${l.name}</b><span>${plural(S.points[i])}</span><kbd>${i + 1}</kbd></button>`).join("")}</div>
     ${btn("skipTurn", "Skip this turn", { cls: "quiet", arm: true })}`;
   },
   preview: () => `<h2>${esc(current(S).name)}'s word</h2>${bumpLine()}${wordCard()}
@@ -306,7 +332,7 @@ const views = {
     const p = current(S), r = S.result;
     return `<h2>${esc(p.name)} ${r.right ? "got it" : "missed it"}: ${signed(r.delta)}</h2>${wordCard()}
     ${canSabotage() ? `<section class="sab"><h3>${coal()} Sabotage someone?</h3>
-      <p>${esc(p.name)} can pay ${pts(S.cost)} points to put coal in any player's stocking. That player's next word will be Impossible, worth ${pts(S.points[2])} either way. Who gets it?</p>
+      <p>${esc(p.name)} can pay ${pts(S.cost)} points to put coal in any player's stocking. That player's next word will be Impossible, worth ${pts(S.points[TOP])} either way. Who gets it?</p>
       <div class="row">${S.players.filter(t => t !== p).map(t => btn("sabotage", token(t) + esc(t.name) + (S.sab[t.id] ? " (has coal)" : targets().includes(t) ? "" : " (no turns left)"), { arg: t.id, off: !targets().includes(t) })).join("")}</div></section>` : ""}
     ${S.sabotaged ? `<p class="alert">${esc(p.name)} paid ${pts(S.cost)} to sabotage ${esc(byId(S, S.sabotaged).name)}.</p>` : ""}
     <div class="row">${btn("next", S.turn + 1 < S.players.length ? `Next: ${esc(S.players[S.turn + 1].name)}` : S.round < S.rounds ? "Finish the round" : "Show final scores", { cls: "main big", key: "Space" })}</div>`;
@@ -370,7 +396,7 @@ document.addEventListener("keydown", e => {
   const clocked = ["running", "paused", "timeup"].includes(S.phase), k = e.key.toLowerCase();
   let a, arg;
   if (k === " ") a = { break: "startRound", ready: S.sab[current(S)?.id] ? "pick" : null, preview: "go", running: "pause", paused: "resume", result: "next" }[S.phase];
-  else if (S.phase === "ready" && !S.sab[current(S).id] && "123".includes(k)) { a = "pick"; arg = k - 1; }
+  else if (S.phase === "ready" && !S.sab[current(S).id] && "12345".includes(k)) { a = "pick"; arg = k - 1; }
   else if (clocked && k === "y") a = "right";
   else if (clocked && k === "n") a = "wrong";
   else if ((clocked || S.phase === "preview") && k === "a") a = "hear";

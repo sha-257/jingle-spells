@@ -89,9 +89,11 @@ STEP 4: HOST THE GAME
   EACH TURN
     1. Seat the speller facing away from the TV.
     2. Ask which level they want, and click it:
+           Easy          50 points
            Medium       100 points
            Hard         200 points
            Impossible   400 points
+           Dirty          1 point (swear words and potty humor)
     3. Only you can see the word now. Click "Hear it first" if you
        want to check it, but the whole room will hear it. Click
        "Different word" to swap it.
