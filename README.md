@@ -8,6 +8,10 @@ An 8-bit Christmas spelling bee for a room full of people. The host runs it from
 
 Needs Python 3 and a browser, no internet. Set the TV to extend the desktop, click **Open TV window**, drag it to the TV, and click **Full screen**. Send the laptop's sound to the TV.
 
+**On Windows:** double-click `play.bat`; nothing to install. `readme.txt` is a step-by-step guide for non-technical hosts. To make a zip to send someone:
+
+    git archive --prefix="Jingle Spells/" -o ~/Jingle-Spells.zip HEAD readme.txt play.bat windows game
+
 ## Rules
 
 - Each speller picks Medium (100), Hard (200) or Impossible (400). A miss subtracts the same points.
