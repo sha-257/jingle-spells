@@ -16,9 +16,9 @@ const views = {
     ? `<div class="crowd">${S.players.map(card).join("")}</div>` : `<p class="sub blink">Tell the host your name to join</p>`}`,
   break: () => `<h1 class="title">${S.round === S.rounds ? "Final round" : `Round ${S.round} of ${S.rounds}`}</h1>${standings()}`,
   ready() {
-    const p = current(S), by = S.sab[p.id];
-    return `${card(p)}${by ? `<p class="sub loud">${coal()} Coal from ${name(by)}!<br>No choice: it has to be</p>` : `<p class="sub">Pick your level</p>`}
-    <div class="picks">${LEVELS.map((l, i) => by && i !== TOP ? "" : `<div class="lv${i}">${i === DIRTY ? turd() : ""}<b>${l.name}</b><span>${pts(S.points[i])}</span></div>`).join("")}</div>`;
+    const p = current(S), given = S.sab[p.id];
+    return `${card(p)}${given ? `<p class="sub loud">${coal()} Coal from ${name(given.by)}!<br>No choice: it has to be</p>` : `<p class="sub">Pick your level</p>`}
+    <div class="picks">${LEVELS.map((l, i) => given && i !== given.level ? "" : `<div class="lv${i}">${i === DIRTY ? turd() : ""}<b>${l.name}</b><span>${pts(S.points[i])}</span></div>`).join("")}</div>`;
   },
   preview: () => `${card(current(S))}<p class="tag">${S.level === DIRTY ? turd() + " " : ""}${LEVELS[S.level].name} for ${pts(S.points[S.level])}</p>
     <p class="sub loud">${!S.bump ? "Eyes on the sofa. No peeking!" : `${coal()} Coal from ${name(S.bump.by)}!<br>No peeking!`}</p>`,
@@ -29,7 +29,7 @@ const views = {
     const offer = r.right && !S.sabotaged && current(S).score >= S.cost &&
       S.players.some((p, i) => i !== S.turn && !S.sab[p.id] && (S.round < S.rounds || i > S.turn));
     return `<p class="who">${me} ${r.right ? "got it!" : "missed it"}</p>${wordBig()}<p class="num solo">${signed(r.delta)}</p>
-    <p class="sub">${S.sabotaged ? `${coal()} ${me} gave ${name(S.sabotaged)} coal!` : offer ? `${me}, pay ${pts(S.cost)} to give someone coal?` : esc(S.word.def)}</p>`;
+    <p class="sub">${S.sabotaged ? `${coal()} ${me} gave ${name(S.sabotaged)} ${S.sab[S.sabotaged]?.level === DIRTY ? "a Dirty" : "an Impossible"} word!` : offer ? `${me}, pay ${pts(S.cost)} to give someone coal?` : esc(S.word.def)}</p>`;
   },
   final() {
     const top = ranked(S).filter(p => p.rank === 1);

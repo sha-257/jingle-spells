@@ -16,7 +16,7 @@ Needs Python 3 and a browser, no internet. Set the TV to extend the desktop, cli
 
 - Each speller picks Easy (50), Medium (100), Hard (200), Impossible (400) or Dirty (1, swear words and potty humor). A miss subtracts the same points.
 - The word is read aloud, then 3-2-1, then 30 seconds. The host decides right or wrong, even after the buzzer.
-- After a correct word, the speller can pay 100 points to give any player coal: that player's next word is Impossible.
+- After a correct word, the speller can pay 100 points to give any player coal: that player's next word is Impossible or Dirty, whichever the giver picks.
 - Rounds, seconds, points and sabotage cost are set on the first screen.
 
 Host keys: Space start/pause/next, 1-5 level, Y right, N wrong, A say it again, U undo, M music.

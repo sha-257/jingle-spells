@@ -109,8 +109,10 @@ STEP 4: HOST THE GAME
   COAL (the mean part)
     After a correct answer, the speller can pay 100 points to give
     any other player coal. That player gets no choice on their next
-    turn: they must spell an Impossible word. Ask the speller who
-    they want, then click that name. To skip it, just click "Next".
+    turn. The speller picks what they're stuck with: an Impossible
+    word (400 points, right or wrong) or a Dirty one (only 1 point,
+    a good way to stop someone who's winning). Ask who and which,
+    then click that name under Impossible or Dirty. To skip it, just click "Next".
 
   THE END
     The TV shows the winner after the last round. If it's a tie,

@@ -118,7 +118,7 @@ function speak(key, text) {
       u.lang = "en-US"; u.rate = 0.85; u.onend = u.onerror = resolve;
       speechSynthesis.speak(u);
     };
-    clip = new Audio(`audio/${key}.mp3`);
+    clip = new Audio(`audio/${key}.mp3?v=3`);
     clip.onended = resolve; clip.onerror = fallback;
     clip.play().catch(() => {});
     setTimeout(resolve, 5000);
@@ -135,7 +135,7 @@ const hasTurnLeft = (i, after) => S.round < S.rounds || i > after;
 function refundStranded() { // a sabotage aimed at someone with no turns left is paid back
   S.players.forEach((p, i) => {
     if (S.sab[p.id] && (S.phase === "final" || !hasTurnLeft(i, S.turn - 1))) {
-      byId(S, S.sab[p.id]).score += S.cost;
+      byId(S, S.sab[p.id].by).score += S.cost;
       delete S.sab[p.id];
     }
   });
@@ -220,8 +220,8 @@ const act = {
   newGame() { clearPast(); set({ ...clearWord, phase: "setup", sab: {} }); },
   // turn
   pick(n) {
-    const p = current(S), by = S.sab[p.id];
-    const level = by ? TOP : +n, bump = by ? { by } : null;
+    const p = current(S), given = S.sab[p.id];
+    const level = given ? given.level : +n, bump = given ? { by: given.by } : null;
     delete S.sab[p.id];
     if (level === DIRTY) { raspberry(); quietUntil = Date.now() + 900; }
     set({ level, bump, word: draw(level), phase: "preview", left: null, plop: level === DIRTY ? Date.now() : null });
@@ -235,19 +235,20 @@ const act = {
   resume() { lastSec = null; set({ deadline: Date.now() + S.left, phase: "running" }); },
   right() { judge(true); },
   wrong() { judge(false); },
-  sabotage(id) {
+  sabotage(arg) {
+    const [id, level] = arg.split(":").map(Number);
     snapshot();
     current(S).score -= S.cost;
-    S.sab[id] = current(S).id;
+    S.sab[id] = { by: current(S).id, level };
     [330, 311, 294, 220].forEach((f, i) => tone(f, 0.15, "square", 0.14, i * 0.12));
-    set({ sabotaged: +id });
+    set({ sabotaged: id });
   },
   next() { advance(); },
   // bar
   undo() { if (!past.length) return; run++; hush(); S = past.pop(); localStorage.setItem("bee.past", JSON.stringify(past)); set({}); },
   voice() { set({ voice: !S.voice }); },
   music() { set({ music: !S.music }); },
-  openTV() { window.open("display.html?v=2", "beeTV", "popup,width=1100,height=650"); },
+  openTV() { window.open("display.html?v=4", "beeTV", "popup,width=1100,height=650"); },
 };
 function judge(right) {
   snapshot(); hush();
@@ -281,7 +282,7 @@ function wordCard() {
 function bumpLine() {
   if (!S.bump) return "";
   const by = esc(byId(S, S.bump.by).name);
-  return `<p class="alert">${coal()} Coal from ${by}, so this one is Impossible.</p>`;
+  return `<p class="alert">${coal()} Coal from ${by}, so this one is ${LEVELS[S.level].name}.</p>`;
 }
 
 const views = {
@@ -305,10 +306,10 @@ const views = {
     <p class="lead">${S.round === 1 ? `${esc(S.players[0].name)} spells first.` : `Scores are on the TV. ${esc(S.players[0].name)} is up first.`}</p>
     <div class="row">${btn("startRound", `Start round ${S.round}`, { cls: "main big", key: "Space" })}</div>`,
   ready() {
-    const p = current(S), by = S.sab[p.id];
-    if (by) return `<h2>${esc(p.name)} is up</h2>
-    <p class="lead">${coal()} ${esc(byId(S, by).name)} gave ${esc(p.name)} coal. No choice this time: it's an Impossible word for ${plural(S.points[TOP])}.</p>
-    <div class="row">${btn("pick", "Get the Impossible word", { arg: TOP, cls: "main big", key: "Space" })}</div>
+    const p = current(S), given = S.sab[p.id];
+    if (given) return `<h2>${esc(p.name)} is up</h2>
+    <p class="lead">${coal()} ${esc(byId(S, given.by).name)} gave ${esc(p.name)} coal. No choice this time: it's ${given.level === DIRTY ? "a Dirty" : "an Impossible"} word for ${plural(S.points[given.level])}.</p>
+    <div class="row">${btn("pick", `Get the ${LEVELS[given.level].name} word`, { arg: given.level, cls: "main big", key: "Space" })}</div>
     ${btn("skipTurn", "Skip this turn", { cls: "quiet", arm: true })}`;
     return `<h2>${esc(p.name)} is up</h2>
     <p class="lead">Which level does ${esc(p.name)} want?</p>
@@ -332,9 +333,9 @@ const views = {
     const p = current(S), r = S.result;
     return `<h2>${esc(p.name)} ${r.right ? "got it" : "missed it"}: ${signed(r.delta)}</h2>${wordCard()}
     ${canSabotage() ? `<section class="sab"><h3>${coal()} Sabotage someone?</h3>
-      <p>${esc(p.name)} can pay ${pts(S.cost)} points to put coal in any player's stocking. That player's next word will be Impossible, worth ${pts(S.points[TOP])} either way. Who gets it?</p>
-      <div class="row">${S.players.filter(t => t !== p).map(t => btn("sabotage", token(t) + esc(t.name) + (S.sab[t.id] ? " (has coal)" : targets().includes(t) ? "" : " (no turns left)"), { arg: t.id, off: !targets().includes(t) })).join("")}</div></section>` : ""}
-    ${S.sabotaged ? `<p class="alert">${esc(p.name)} paid ${pts(S.cost)} to sabotage ${esc(byId(S, S.sabotaged).name)}.</p>` : ""}
+      <p>${esc(p.name)} can pay ${pts(S.cost)} points to put coal in any player's stocking. That player gets no choice on their next word. Pick the kind of word and who gets it.</p>
+      ${[TOP, DIRTY].map(l => `<h4>${l === DIRTY ? turd() + " " : ""}${LEVELS[l].name}, ${plural(S.points[l])} either way</h4><div class="row">${S.players.filter(t => t !== p).map(t => btn("sabotage", token(t) + esc(t.name) + (S.sab[t.id] ? " (has coal)" : targets().includes(t) ? "" : " (no turns left)"), { arg: t.id + ":" + l, off: !targets().includes(t), cls: "lv" + l })).join("")}</div>`).join("")}</section>` : ""}
+    ${S.sabotaged ? `<p class="alert">${esc(p.name)} paid ${pts(S.cost)} to give ${esc(byId(S, S.sabotaged).name)} ${S.sab[S.sabotaged]?.level === DIRTY ? "a Dirty" : "an Impossible"} word.</p>` : ""}
     <div class="row">${btn("next", S.turn + 1 < S.players.length ? `Next: ${esc(S.players[S.turn + 1].name)}` : S.round < S.rounds ? "Finish the round" : "Show final scores", { cls: "main big", key: "Space" })}</div>`;
   },
   final() {
@@ -357,7 +358,7 @@ function render() {
   const up = !["setup", "break", "final"].includes(S.phase);
   $("side").innerHTML = S.phase === "setup"
     ? `<h3>Getting set up</h3><ol class="steps"><li>Set the TV to extend your desktop, not mirror it.</li><li>Open the TV window, drag it to the TV, and click Full screen on it.</li><li>Send the laptop's sound to the TV so everyone hears the word.</li><li>Seat the speller facing away from the TV.</li></ol>`
-    : `<h3>Scores</h3><ol class="scores">${S.players.map((p, i) => `<li class="${up && i === S.turn ? "now" : ""}">${token(p)}<b>${esc(p.name)}</b><span>${pts(p.score)}</span><small>${p.right} right, ${p.wrong} wrong${S.sab[p.id] ? `<br>${coal()} Next word is Impossible` : ""}</small></li>`).join("")}</ol>`;
+    : `<h3>Scores</h3><ol class="scores">${S.players.map((p, i) => `<li class="${up && i === S.turn ? "now" : ""}">${token(p)}<b>${esc(p.name)}</b><span>${pts(p.score)}</span><small>${p.right} right, ${p.wrong} wrong${S.sab[p.id] ? `<br>${coal()} Next word is ${LEVELS[S.sab[p.id].level].name}` : ""}</small></li>`).join("")}</ol>`;
   $("side").innerHTML += `<p id="song" class="hint"></p>`;
   syncMusic(); showSong();
 }
