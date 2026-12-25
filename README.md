@@ -1,6 +1,6 @@
 # Jingle Spells
 
-An 8-bit Christmas spelling bee for a room full of people. The host runs it from a laptop; the word shows on a TV behind the speller.
+An 8-bit Christmas spelling bee for a room full of people. The host runs it from a laptop; the word shows on a TV behind the speller. Setup is one person with a laptop as host. Large display/TV as the player view. Chair that backs to display so speller can't see the words. Be careful that they can't see the display in a reflection. 
 
 ## Play
 
@@ -30,3 +30,5 @@ Host keys: Space start/pause/next, 1-5 level, Y right, N wrong, A say it again, 
 - `tools/record-words.sh`: records any new or changed words (downloads the voice engine the first time)
 
 Scores and used words live in the browser, not in this repo.
+
+This is 100% AI-vibe coded slop. Hate on it if you like, but it's not horrible. 
